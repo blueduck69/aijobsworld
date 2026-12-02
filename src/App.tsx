@@ -2,10 +2,15 @@ import { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
+import AboutPage from "./pages/AboutPage";
+import FeaturedRolesPage from "./pages/FeaturedRolesPage";
 import JobPage from "./pages/JobPage";
 import JobsPage from "./pages/JobsPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import PostJobPage from "./pages/PostJobPage";
+import PrivacyPage from "./pages/PrivacyPage";
+import SalaryGuidePage from "./pages/SalaryGuidePage";
+import TermsPage from "./pages/TermsPage";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -33,6 +38,11 @@ export default function App() {
           <Route path="/" element={<JobsPage />} />
           <Route path="/jobs/:id" element={<JobPage />} />
           <Route path="/post" element={<PostJobPage />} />
+          <Route path="/salary-guide" element={<SalaryGuidePage />} />
+          <Route path="/featured-roles" element={<FeaturedRolesPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

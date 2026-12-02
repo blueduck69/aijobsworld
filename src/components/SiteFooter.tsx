@@ -6,8 +6,8 @@ type FooterLink = { label: string; to: string; external?: boolean };
 const talentLinks: FooterLink[] = [
   { label: "Browse jobs", to: "/" },
   { label: "Remote AI jobs", to: "/" },
-  { label: "Salary guide", to: "/" },
-  { label: "Featured roles", to: "/" },
+  { label: "Salary guide", to: "/salary-guide" },
+  { label: "Featured roles", to: "/featured-roles" },
 ];
 
 const companyLinks: FooterLink[] = [
@@ -18,10 +18,10 @@ const companyLinks: FooterLink[] = [
 ];
 
 const siteLinks: FooterLink[] = [
-  { label: "About", to: "/" },
+  { label: "About", to: "/about" },
   { label: "Contact", to: "mailto:hello@aijobsworld.example", external: true },
-  { label: "Privacy", to: "/" },
-  { label: "Terms", to: "/" },
+  { label: "Privacy", to: "/privacy" },
+  { label: "Terms", to: "/terms" },
   { label: "Admin", to: "/" },
 ];
 
