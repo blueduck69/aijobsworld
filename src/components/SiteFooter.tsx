@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import LogoMark from "./LogoMark";
 
 type FooterLink = { label: string; to: string; external?: boolean };
 
@@ -56,15 +57,10 @@ export default function SiteFooter() {
       <div className="mx-auto max-w-6xl px-5 py-12">
         <div className="grid gap-10 md:grid-cols-[1.7fr_1fr_1fr_1fr]">
           <div>
-            <Link to="/" className="flex items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="grid size-10 place-items-center rounded-full border-2 border-highlight bg-brand font-display text-[11px] leading-none text-white"
-              >
-                AI
-              </span>
+            <Link to="/" className="flex items-center gap-3">
+              <LogoMark className="size-10 shrink-0" />
               <span className="font-display text-base leading-none tracking-tight">
-                AI JOBS<span className="text-highlight">WORLD</span>
+                <span className="text-highlight">AI</span> Jobs World
               </span>
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/70">

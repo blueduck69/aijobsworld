@@ -1,18 +1,14 @@
 import { Link, NavLink } from "react-router-dom";
+import LogoMark from "./LogoMark";
 
 export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b-2 border-ink bg-paper/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
         <Link to="/" className="flex items-center gap-2.5">
-          <span
-            aria-hidden="true"
-            className="grid size-9 place-items-center border-2 border-ink bg-brand font-display text-[11px] leading-none text-white"
-          >
-            AI
-          </span>
+          <LogoMark className="size-9 shrink-0" />
           <span className="font-display text-[15px] leading-none tracking-tight sm:text-base">
-            AI Jobs World
+            <span className="text-brand">AI</span> Jobs World
           </span>
         </Link>
 
