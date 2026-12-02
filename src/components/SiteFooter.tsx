@@ -1,58 +1,88 @@
 import { Link } from "react-router-dom";
 
+type FooterLink = { label: string; to: string; external?: boolean };
+
+const talentLinks: FooterLink[] = [
+  { label: "Browse jobs", to: "/" },
+  { label: "Remote AI jobs", to: "/" },
+  { label: "Salary guide", to: "/" },
+  { label: "Featured roles", to: "/" },
+];
+
+const companyLinks: FooterLink[] = [
+  { label: "Post a job", to: "/post" },
+  { label: "Pricing", to: "/post" },
+  { label: "Featured slots", to: "/post" },
+  { label: "Employer brand", to: "/post" },
+];
+
+const siteLinks: FooterLink[] = [
+  { label: "About", to: "/" },
+  { label: "Contact", to: "mailto:hello@aijobsworld.example", external: true },
+  { label: "Privacy", to: "/" },
+  { label: "Terms", to: "/" },
+  { label: "Admin", to: "/" },
+];
+
+function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) {
+  return (
+    <div>
+      <p className="text-[11px] font-bold tracking-[0.16em] text-highlight uppercase">{title}</p>
+      <ul className="mt-4 space-y-2.5 text-sm">
+        {links.map((link) => (
+          <li key={link.label}>
+            {link.external ? (
+              <a href={link.to} className="text-white/80 transition-colors hover:text-highlight">
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                to={link.to}
+                className="text-white/80 transition-colors hover:text-highlight"
+              >
+                {link.label}
+              </Link>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function SiteFooter() {
   return (
-    <footer className="mt-16 border-t-2 border-ink bg-card">
-      <div className="mx-auto max-w-6xl px-5 py-10">
-        <div className="grid gap-8 sm:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="mt-16 border-t-2 border-ink bg-ink text-white">
+      <div className="mx-auto max-w-6xl px-5 py-12">
+        <div className="grid gap-10 md:grid-cols-[1.7fr_1fr_1fr_1fr]">
           <div>
-            <p className="font-display text-lg leading-none tracking-tight">AI Jobs World</p>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
-              A job board for AI, machine learning and generative AI work. Real roles, clear
-              salaries, no recruiter spam.
-            </p>
-            <p className="mt-4 inline-block bg-highlight px-1.5 font-hand text-xl text-ink">
-              built for people who ship
+            <Link to="/" className="flex items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="grid size-10 place-items-center rounded-full border-2 border-highlight bg-brand font-display text-[11px] leading-none text-white"
+              >
+                AI
+              </span>
+              <span className="font-display text-base leading-none tracking-tight">
+                AI JOBS<span className="text-highlight">WORLD</span>
+              </span>
+            </Link>
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/70">
+              The global jobs board for AI, machine learning and generative AI careers.
             </p>
           </div>
 
-          <div>
-            <p className="text-sm font-semibold">Candidates</p>
-            <ul className="mt-3 space-y-2 text-sm text-muted">
-              <li>
-                <Link to="/" className="hover:text-brand">
-                  Browse open roles
-                </Link>
-              </li>
-              <li>
-                <Link to="/post" className="hover:text-brand">
-                  Hire on the board
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-sm font-semibold">Teams</p>
-            <ul className="mt-3 space-y-2 text-sm text-muted">
-              <li>
-                <Link to="/post" className="hover:text-brand">
-                  Post a role
-                </Link>
-              </li>
-              <li>
-                <a href="mailto:hello@aijobsworld.example" className="hover:text-brand">
-                  hello@aijobsworld.example
-                </a>
-              </li>
-            </ul>
-          </div>
+          <FooterColumn title="For talent" links={talentLinks} />
+          <FooterColumn title="For companies" links={companyLinks} />
+          <FooterColumn title="Company" links={siteLinks} />
         </div>
+      </div>
 
-        <p className="mt-10 border-t-2 border-line pt-5 text-xs text-muted">
-          Demo board running on local sample data. The roles, companies and salaries here are
-          fictional.
-        </p>
+      <div className="border-t border-white/15">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 AI Jobs World. Built for AI &amp; ML builders worldwide.</p>
+          <p className="tracking-[0.06em] text-white/70">AI JOBSWORLD — aijobsworld.com</p>
+        </div>
       </div>
     </footer>
   );
