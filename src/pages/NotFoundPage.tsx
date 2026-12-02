@@ -3,7 +3,9 @@ import { Link } from "react-router-dom";
 export default function NotFoundPage() {
   return (
     <div className="mx-auto max-w-2xl px-5 py-24 text-center">
-      <p className="font-hand text-3xl text-flame">nothing pinned here</p>
+      <p className="inline-block bg-highlight px-2 font-hand text-3xl text-ink">
+        nothing pinned here
+      </p>
       <h1 className="mt-2 font-display text-[clamp(2.5rem,8vw,4.5rem)] leading-none tracking-tight">
         404
       </h1>

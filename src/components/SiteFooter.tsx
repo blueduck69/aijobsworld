@@ -11,7 +11,9 @@ export default function SiteFooter() {
               A job board for AI, machine learning and generative AI work. Real roles, clear
               salaries, no recruiter spam.
             </p>
-            <p className="mt-4 font-hand text-xl text-flame">built for people who ship</p>
+            <p className="mt-4 inline-block bg-highlight px-1.5 font-hand text-xl text-ink">
+              built for people who ship
+            </p>
           </div>
 
           <div>

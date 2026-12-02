@@ -90,7 +90,7 @@ export default function JobsPage() {
               />
               <button
                 type="submit"
-                className="border-2 border-ink bg-brand px-6 py-3 font-semibold text-white shadow-hard-sm transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
+                className="border-2 border-ink bg-brand px-6 py-3 font-bold text-white shadow-hard-sm transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
               >
                 Find jobs
               </button>
@@ -106,7 +106,7 @@ export default function JobsPage() {
                     setQuery(suggestion);
                     showRoles();
                   }}
-                  className="border border-line bg-card px-2 py-0.5 text-xs text-muted transition-colors hover:border-ink hover:text-ink"
+                  className="border-2 border-ink bg-card px-2 py-0.5 text-xs font-medium text-ink transition-colors hover:bg-highlight"
                 >
                   {suggestion}
                 </button>
@@ -117,7 +117,9 @@ export default function JobsPage() {
           <div className="relative hidden lg:block">
             <div className="absolute inset-0 translate-x-3 translate-y-3 border-2 border-ink bg-brand" />
             <div className="relative -rotate-1 border-2 border-ink bg-card p-6 shadow-hard">
-              <p className="font-hand text-2xl leading-none text-flame">this week's featured role</p>
+              <p className="inline-block bg-highlight px-1.5 font-hand text-2xl leading-none text-ink">
+                this week's featured role
+              </p>
               <h2 className="mt-3 font-display text-2xl leading-tight">{featured.title}</h2>
               <p className="mt-2 text-sm text-muted">
                 {featured.company} in {featured.location}
@@ -126,7 +128,7 @@ export default function JobsPage() {
               <p className="text-xs text-muted">per year, base</p>
               <Link
                 to={`/jobs/${featured.id}`}
-                className="mt-5 inline-block border-2 border-ink bg-ink px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand"
+                className="mt-5 inline-block border-2 border-ink bg-brand px-4 py-2 text-sm font-bold text-white shadow-hard-sm transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
               >
                 Read the posting
               </Link>
@@ -138,15 +140,21 @@ export default function JobsPage() {
       <dl className="grid border-b-2 border-ink sm:grid-cols-3 sm:divide-x-2 sm:divide-ink">
         <div className="px-5 py-4">
           <dt className="text-sm text-muted">Open roles</dt>
-          <dd className="font-display text-2xl">{jobs.length}</dd>
+                        <dd className="font-display text-2xl underline decoration-highlight decoration-[3px] underline-offset-4">
+                {jobs.length}
+              </dd>
         </div>
         <div className="border-t-2 border-ink px-5 py-4 sm:border-t-0">
           <dt className="text-sm text-muted">Teams hiring</dt>
-          <dd className="font-display text-2xl">{teamCount}</dd>
+                        <dd className="font-display text-2xl underline decoration-highlight decoration-[3px] underline-offset-4">
+                {teamCount}
+              </dd>
         </div>
         <div className="border-t-2 border-ink px-5 py-4 sm:border-t-0">
           <dt className="text-sm text-muted">Remote friendly</dt>
-          <dd className="font-display text-2xl">{remoteCount}</dd>
+                        <dd className="font-display text-2xl underline decoration-highlight decoration-[3px] underline-offset-4">
+                {remoteCount}
+              </dd>
         </div>
       </dl>
 
@@ -212,14 +220,14 @@ export default function JobsPage() {
               </div>
             </details>
 
-            <div className="mt-5 space-y-3">
+            <div className="mt-6 space-y-5">
               {results.map((job) => (
                 <JobCard key={job.id} job={job} />
               ))}
             </div>
 
             {results.length === 0 && (
-              <div className="border-2 border-ink bg-card p-8 text-center">
+              <div className="mt-2 border-2 border-ink bg-card p-8 text-center shadow-hard-sm">
                 <p className="font-display text-xl">No roles match those filters</p>
                 <p className="mx-auto mt-2 max-w-sm text-sm text-muted">
                   Try a broader search term, or clear the filters to see every open role on the

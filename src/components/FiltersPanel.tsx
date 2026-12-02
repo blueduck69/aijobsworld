@@ -26,7 +26,9 @@ export default function FiltersPanel({
   return (
     <div className="space-y-6">
       <fieldset>
-        <legend className="mb-2.5 text-sm font-semibold">Workplace</legend>
+        <legend className="mb-2.5 border-b-2 border-highlight pb-1 text-sm font-bold">
+          Workplace
+        </legend>
         <label className="flex cursor-pointer items-center gap-2 text-sm text-muted">
           <input
             type="checkbox"
@@ -39,7 +41,9 @@ export default function FiltersPanel({
       </fieldset>
 
       <fieldset>
-        <legend className="mb-2.5 text-sm font-semibold">Level</legend>
+        <legend className="mb-2.5 border-b-2 border-highlight pb-1 text-sm font-bold">
+          Level
+        </legend>
         <div className="space-y-2">
           {["All levels", ...seniorities].map((option) => (
             <label
@@ -61,7 +65,9 @@ export default function FiltersPanel({
       </fieldset>
 
       <fieldset>
-        <legend className="mb-2.5 text-sm font-semibold">Discipline</legend>
+        <legend className="mb-2.5 border-b-2 border-highlight pb-1 text-sm font-bold">
+          Discipline
+        </legend>
         <div className="space-y-2">
           {["All categories", ...categories].map((option) => (
             <label
@@ -86,7 +92,7 @@ export default function FiltersPanel({
         type="button"
         onClick={onClear}
         disabled={activeCount === 0}
-        className="border-2 border-ink px-3 py-1.5 text-sm font-semibold transition-colors enabled:hover:bg-ink enabled:hover:text-white disabled:border-line disabled:text-muted"
+        className="border-2 border-ink px-3 py-1.5 text-sm font-semibold transition-colors enabled:hover:bg-highlight enabled:hover:text-ink enabled:hover:shadow-hard-sm disabled:border-line disabled:text-muted"
       >
         Clear filters
       </button>

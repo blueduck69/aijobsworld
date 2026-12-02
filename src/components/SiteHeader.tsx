@@ -21,8 +21,10 @@ export default function SiteHeader() {
             to="/"
             end
             className={({ isActive }) =>
-              `px-2 py-1.5 text-sm font-medium transition-colors hover:text-brand ${
-                isActive ? "text-brand underline decoration-2 underline-offset-4" : "text-ink"
+              `px-2 py-1.5 text-sm transition-colors ${
+                isActive
+                  ? "font-bold text-ink underline decoration-highlight decoration-[3px] underline-offset-[6px]"
+                  : "font-medium text-muted hover:text-ink"
               }`
             }
           >
@@ -30,9 +32,10 @@ export default function SiteHeader() {
           </NavLink>
           <Link
             to="/post"
-            className="border-2 border-ink bg-flame px-3 py-1.5 text-sm font-semibold text-white shadow-hard-sm transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
+            className="inline-flex items-center gap-1.5 border-2 border-ink bg-highlight px-3 py-1.5 text-sm font-bold tracking-[0.06em] text-ink uppercase shadow-hard-sm transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
           >
             Post a job
+            <span aria-hidden="true">→</span>
           </Link>
         </nav>
       </div>

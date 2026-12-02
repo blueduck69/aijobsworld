@@ -40,7 +40,10 @@ export default function JobPage() {
             <ul className="mt-5 flex flex-wrap gap-2">
               {[job.workplace, job.seniority, job.category, formatPosted(job.postedDaysAgo)].map(
                 (label) => (
-                  <li key={label} className="border-2 border-ink px-2 py-0.5 text-xs font-medium">
+                  <li
+                    key={label}
+                    className="border-2 border-ink bg-card px-2 py-0.5 text-xs font-medium"
+                  >
                     {label}
                   </li>
                 ),
@@ -86,7 +89,7 @@ export default function JobPage() {
                 <li key={item} className="flex gap-3 text-[15px] leading-relaxed">
                   <span
                     aria-hidden="true"
-                    className="mt-2 size-2 shrink-0 border border-ink bg-flame"
+                    className="mt-2 size-2 shrink-0 border border-ink bg-highlight"
                   />
                   <span>{item}</span>
                 </li>
@@ -96,7 +99,7 @@ export default function JobPage() {
 
           <ul className="mt-8 flex flex-wrap gap-1.5">
             {job.tags.map((tag) => (
-              <li key={tag} className="border border-line bg-card px-2 py-0.5 text-xs text-muted">
+              <li key={tag} className="tag-highlight px-2 py-0.5 text-xs">
                 {tag}
               </li>
             ))}
@@ -111,7 +114,7 @@ export default function JobPage() {
             <button
               type="button"
               onClick={() => setApplied(true)}
-              className="mt-5 w-full border-2 border-ink bg-brand px-4 py-3 font-semibold text-white shadow-hard-sm transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
+              className="mt-5 w-full border-2 border-ink bg-brand px-4 py-3 font-bold text-white shadow-hard-sm transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
             >
               Apply for this role
             </button>
@@ -151,7 +154,7 @@ export default function JobPage() {
 
       <section className="mt-14">
         <h2 className="font-display text-xl tracking-tight">Also hiring</h2>
-        <div className="mt-4 space-y-3">
+        <div className="mt-5 space-y-5">
           {alsoHiring.map((item) => (
             <JobCard key={item.id} job={item} />
           ))}

@@ -18,7 +18,7 @@ export default function PostJobPage() {
         salary range get roughly twice the applications.
       </p>
 
-      <p className="mt-6 border-2 border-ink bg-wash p-4 text-sm leading-relaxed">
+      <p className="mt-6 border-2 border-ink bg-highlight p-4 text-sm leading-relaxed">
         Preview form: nothing is submitted or stored yet. A real post would go to the jobs backend.
       </p>
 
@@ -33,7 +33,7 @@ export default function PostJobPage() {
             <button
               type="button"
               onClick={() => setSubmittedTitle(null)}
-              className="border-2 border-ink bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-ink"
+              className="border-2 border-ink bg-brand px-4 py-2 text-sm font-bold text-white shadow-hard-sm transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
             >
               Edit the posting
             </button>
@@ -188,7 +188,7 @@ export default function PostJobPage() {
 
           <button
             type="submit"
-            className="border-2 border-ink bg-flame px-5 py-2.5 font-semibold text-white shadow-hard-sm transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
+            className="border-2 border-ink bg-highlight px-5 py-2.5 font-bold tracking-[0.06em] text-ink uppercase shadow-hard-sm transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
           >
             Publish role
           </button>
